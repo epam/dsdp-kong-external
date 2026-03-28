@@ -1,0 +1,11 @@
+apiVersion: v2
+description: kong
+home: OSS-DDM
+appVersion: 1.9.10
+sources:
+- https://konghq.com
+maintainers:
+- name: oss-ddm
+name: kong-external
+type: application
+version: 1.9.10
