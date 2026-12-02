@@ -17,6 +17,11 @@ global:
 
 clusterName: dev
 
+certificate:
+  sentinel:
+    enabled: false
+  issuerName: ""
+
 container:
   resources:
     requests: {}
@@ -31,6 +36,14 @@ hpa:
   enabled: false
   minReplicas: 1
   maxReplicas: 3
+
+networkPolicy:
+  enabled: true
+  ingressFrom:
+    - podSelector:
+        matchLabels:
+          app: istio-ingressgateway
+  extraIngressFrom: []
 
 istio:
   requestsLimitsEnabled: true
@@ -581,10 +594,15 @@ serviceMonitor:
   # Specifies whether ServiceMonitor for Prometheus operator should be created
   enabled: false
   interval: 15s
-  # labels:
-  #   foo: bar
-  # targetLabels:
-  #   - foo
+  kiali:
+    enabled: false
+    interval: 15s
+    scrapePath: /stats/prometheus
+    port: 15090
+
+tracing:
+  enabled: false
+  samplingRate: "1.0"
 
 # -----------------------------------------------------------------------------
 # Kong Enterprise parameters

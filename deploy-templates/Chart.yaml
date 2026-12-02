@@ -1,11 +1,11 @@
 apiVersion: v2
 description: kong
-home: OSS-DDM
+home: https://github.com/epam/dsdp-kong-external
 appVersion: 1.9.10
 sources:
 - https://konghq.com
 maintainers:
-- name: oss-ddm
+  - name: DEV Team
 name: kong-external
 type: application
 version: 1.9.10

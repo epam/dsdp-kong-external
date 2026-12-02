@@ -1,3 +1,6 @@
+{{- define "kong-external.certificate.sentinelSecretName" -}}
+{{- printf "%s-client-tls-sentinel" (include "kong.name" .) | trunc 63 | trimSuffix "-" -}}
+{{- end }}
 {{/* vim: set filetype=mustache: */}}
 {{/*
 Create a default fully qualified app name.
@@ -312,13 +315,13 @@ The name of the service used for the ingress controller's validation webhook
 {{- if .Values.sentinel.ssl.enabled }}
 - name: redis-ssl
   secret:
-    secretName: {{ .Values.sentinel.secret }}
+    secretName: {{ if .Values.certificate.sentinel.enabled }}{{ include "kong-external.certificate.sentinelSecretName" . }}{{ else }}{{ .Values.sentinel.secret }}{{ end }}
     items:
-      - key: cacert
+      - key: {{ if .Values.certificate.sentinel.enabled }}ca.crt{{ else }}cacert{{ end }}
         path: ca.crt
-      - key: cert
+      - key: {{ if .Values.certificate.sentinel.enabled }}tls.crt{{ else }}cert{{ end }}
         path: client.crt
-      - key: key
+      - key: {{ if .Values.certificate.sentinel.enabled }}tls.key{{ else }}key{{ end }}
         path: client.key
 {{- end }}
 {{- end -}}
@@ -634,6 +637,11 @@ TODO: remove legacy admin listen behavior at a future date
 
 {{- $_ := set $autoEnv "KONG_PLUGINS" (include "kong.plugins" .) -}}
 
+{{- if .Values.tracing.enabled }}
+  {{- $_ := set $autoEnv "KONG_TRACING_INSTRUMENTATIONS" "all" -}}
+  {{- $_ := set $autoEnv "KONG_TRACING_SAMPLING_RATE" .Values.tracing.samplingRate -}}
+{{- end -}}
+
 {{/*
     ====== USER-SET ENVIRONMENT VARIABLES ======
 */}}
@@ -741,6 +749,9 @@ sidecar.istio.io/proxyMemory: {{ .Values.istio.sidecar.resources.requests.memory
 {{- end }}
 {{- if .Values.extraTrafficExcludeOutboundPorts }}
 {{- $ports = append $ports .Values.extraTrafficExcludeOutboundPorts }}
+{{- end }}
+{{- if .Values.tracing.enabled }}
+{{- $ports = append $ports 4318 }}
 {{- end }}
 {{- if $ports }}
 {{- join "," $ports }}

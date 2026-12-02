@@ -4,13 +4,13 @@
 
 kong
 
-**Homepage:** <OSS-DDM>
+**Homepage:** <https://github.com/epam/dsdp-kong-external>
 
 ## Maintainers
 
 | Name | Email | Url |
 | ---- | ------ | --- |
-| oss-ddm |  |  |
+| DEV Team |  |  |
 
 ## Source Code
 
@@ -35,6 +35,8 @@ kong
 | admin.tls.parameters[0] | string | `"http2"` |  |
 | admin.tls.servicePort | int | `8444` |  |
 | admin.type | string | `"NodePort"` |  |
+| certificate.issuerName | string | `""` |  |
+| certificate.sentinel.enabled | bool | `false` |  |
 | cluster.annotations | object | `{}` |  |
 | cluster.enabled | bool | `false` |  |
 | cluster.externalIPs | list | `[]` |  |
@@ -138,6 +140,9 @@ kong
 | migrations.jobAnnotations | object | `{}` |  |
 | migrations.postUpgrade | bool | `true` |  |
 | migrations.preUpgrade | bool | `true` |  |
+| networkPolicy.enabled | bool | `true` |  |
+| networkPolicy.extraIngressFrom | list | `[]` |  |
+| networkPolicy.ingressFrom[0].podSelector.matchLabels.app | string | `"istio-ingressgateway"` |  |
 | nodeSelector | object | `{}` |  |
 | plugins.additional[0] | string | `"cors"` |  |
 | podAnnotations | object | `{}` |  |
@@ -226,10 +231,16 @@ kong
 | sentinel.ssl.enabled | bool | `false` |  |
 | serviceMonitor.enabled | bool | `false` |  |
 | serviceMonitor.interval | string | `"15s"` |  |
+| serviceMonitor.kiali.enabled | bool | `false` |  |
+| serviceMonitor.kiali.interval | string | `"15s"` |  |
+| serviceMonitor.kiali.port | int | `15090` |  |
+| serviceMonitor.kiali.scrapePath | string | `"/stats/prometheus"` |  |
 | status.http.containerPort | int | `8100` |  |
 | status.http.enabled | bool | `true` |  |
 | status.tls.containerPort | int | `8543` |  |
 | status.tls.enabled | bool | `false` |  |
 | tolerations | list | `[]` |  |
+| tracing.enabled | bool | `false` |  |
+| tracing.samplingRate | string | `"1.0"` |  |
 | updateStrategy | object | `{}` |  |
 | waitImage | object | `{"pullPolicy":"IfNotPresent","repository":"bash","tag":5}` | --------------------------------------------------------------------------- |
